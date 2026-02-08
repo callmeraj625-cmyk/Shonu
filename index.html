@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simran 💖</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      z-index: 10;
+      max-width: 420px;
+    }
+
+    h1 {
+      color: #ff2e63;
+    }
+
+    p {
+      color: #444;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    img, .gif {
+      width: 100%;
+      border-radius: 15px;
+      margin: 15px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+      font-size: 17px;
+      padding: 12px 28px;
+      margin: 8px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff2e63;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+    }
+
+    .from {
+      margin-top: 15px;
+      font-size: 15px;
+      color: #666;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+
+    /* Train */
+    .train {
+      position: absolute;
+      bottom: 12%;
+      left: -300px;
+      font-size: 60px;
+      animation: trainMove 5s linear forwards;
+    }
+
+    @keyframes trainMove {
+      to { left: 110%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Autoplay background music -->
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_4bfa4c5b7c.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>Simran 💕</h1>
+
+    <!-- Your SRK GIF -->
+    <img class="gif" src="https://i.gifer.com/BPwz.gif" alt="Raj from DDLJ">
+
+    <p>
+      “Bade bade deshon mein aisi chhoti chhoti baatein hoti rehti hain…” ❤️
+    </p>
+
+    <p>
+      If Raj could wait at the station for Simran,<br>
+      I can at least ask you this 😌
+    </p>
+
+    <p><strong>Will you be my Valentine?</strong></p>
+
+    <button id="yes" onclick="yesClicked()">YES 💖</button>
+    <button id="no">NO 💔</button>
+
+    <div class="from">— From Saran 💌</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    function yesClicked() {
+      document.getElementById("card").innerHTML = `
+        <h1 style="color:#ff2e63;">Palat… ❤️</h1>
+        <p>Raj is waiting at the station.</p>
+        <p>Simran chose love.</p>
+      `;
+
+      const train = document.createElement("div");
+      train.className = "train";
+      train.innerHTML = "🚆❤️";
+      document.body.appendChild(train);
+
+      setTimeout(() => {
+        const msg = encodeURIComponent(
+          "Palat… ❤️\nI choose you.\nYes, I’ll be your Valentine 💕\n— Simran"
+        );
+        window.location.href = "https://wa.me/60189514084?text=" + msg;
+      }, 4000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 450);
+  </script>
+
+</body>
+</html>
